@@ -1,0 +1,2849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KING EBYCO GLOBAL VENTURES | Industrial Plumbing & Supply</title>
+  <meta name="description" content="Akwa Ibom's premier industrial plumbing and construction supply distributor. Wholesale pipes, fittings, valves, pumps and sanitary wares. Located at Timber Market, Uyo." />
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       FONTS: Oswald (headings) + Barlow Condensed (sub-headings) + DM Sans (body)
+       ═══════════════════════════════════════════════════════════════ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow+Condensed:wght@400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ═══════════════════════════════════════════════════════════════════
+       CSS CUSTOM PROPERTIES — Design Token System
+       ═══════════════════════════════════════════════════════════════════ */
+    :root {
+      /* --- Palette --- */
+      --clr-gunmetal:        #1a1f24;
+      --clr-gunmetal-mid:    #232a31;
+      --clr-steel-dark:      #2e363f;
+      --clr-steel:           #3d4b57;
+      --clr-steel-light:     #5a6e7f;
+      --clr-chrome:          #8fa0af;
+      --clr-smoke:           #c5d0d8;
+      --clr-white:           #f4f7f9;
+      --clr-pure-white:      #ffffff;
+
+      /* Primary accent — Safety Orange */
+      --clr-orange:          #e8650a;
+      --clr-orange-bright:   #ff7518;
+      --clr-orange-dim:      #b04e08;
+
+      /* Secondary accent — Cobalt Blue */
+      --clr-cobalt:          #1464a0;
+      --clr-cobalt-bright:   #1a7fcc;
+      --clr-cobalt-dim:      #0d4870;
+
+      /* Status */
+      --clr-success:         #2d9e5f;
+      --clr-warn:            #e8a50a;
+
+      /* --- Typography --- */
+      --font-heading:        'Oswald', 'Arial Narrow', sans-serif;
+      --font-sub:            'Barlow Condensed', 'Arial Narrow', sans-serif;
+      --font-body:           'DM Sans', 'Helvetica Neue', sans-serif;
+
+      /* --- Spacing Scale --- */
+      --space-xs:   0.25rem;
+      --space-sm:   0.5rem;
+      --space-md:   1rem;
+      --space-lg:   1.5rem;
+      --space-xl:   2.5rem;
+      --space-2xl:  4rem;
+      --space-3xl:  6rem;
+
+      /* --- Borders & Radii --- */
+      --radius-sm:   3px;
+      --radius-md:   6px;
+      --radius-lg:   12px;
+      --border-rule: 1px solid rgba(255,255,255,0.07);
+      --border-accent: 2px solid var(--clr-orange);
+
+      /* --- Shadows --- */
+      --shadow-card:    0 4px 24px rgba(0,0,0,0.35);
+      --shadow-raise:   0 8px 36px rgba(0,0,0,0.5);
+      --shadow-glow-o:  0 0 24px rgba(232,101,10,0.25);
+
+      /* --- Transitions --- */
+      --transition-fast:  0.18s ease;
+      --transition-mid:   0.32s cubic-bezier(0.25,0.46,0.45,0.94);
+      --transition-slow:  0.55s cubic-bezier(0.25,0.46,0.45,0.94);
+
+      /* --- Layout --- */
+      --max-width:  1280px;
+      --header-h:   72px;
+      --topbar-h:   38px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       RESET & BASE
+       ═══════════════════════════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--clr-gunmetal);
+      color: var(--clr-white);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+    a   { color: inherit; text-decoration: none; }
+    ul  { list-style: none; }
+
+    /* ── Utility Classes ── */
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin-inline: auto;
+      padding-inline: var(--space-xl);
+    }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    /* ── Section spacing ── */
+    .section { padding-block: var(--space-3xl); }
+    .section--tight { padding-block: var(--space-2xl); }
+
+    /* ── Section labels ── */
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-sub);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--clr-orange);
+      margin-bottom: var(--space-md);
+    }
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--clr-orange);
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.1;
+      color: var(--clr-pure-white);
+    }
+    .section-title span { color: var(--clr-orange); }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--clr-chrome);
+      margin-top: var(--space-sm);
+      max-width: 56ch;
+    }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: 0.75rem 1.6rem;
+      font-family: var(--font-sub);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+    .btn--primary {
+      background: var(--clr-orange);
+      color: var(--clr-pure-white);
+    }
+    .btn--primary:hover {
+      background: var(--clr-orange-bright);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-glow-o);
+    }
+    .btn--secondary {
+      background: transparent;
+      color: var(--clr-pure-white);
+      border: 2px solid rgba(255,255,255,0.35);
+    }
+    .btn--secondary:hover {
+      border-color: var(--clr-orange);
+      color: var(--clr-orange);
+      transform: translateY(-2px);
+    }
+    .btn--cobalt {
+      background: var(--clr-cobalt);
+      color: var(--clr-pure-white);
+    }
+    .btn--cobalt:hover {
+      background: var(--clr-cobalt-bright);
+      transform: translateY(-2px);
+    }
+    .btn--ghost {
+      background: rgba(255,255,255,0.06);
+      color: var(--clr-white);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .btn--ghost:hover {
+      background: rgba(255,255,255,0.12);
+    }
+    .btn--lg { padding: 1rem 2.2rem; font-size: 1rem; }
+
+    /* ── Divider ── */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border-rule);
+    }
+
+    /* ── Badge ── */
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      font-family: var(--font-sub);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 2px;
+    }
+    .badge--orange { background: var(--clr-orange); color: #fff; }
+    .badge--cobalt { background: var(--clr-cobalt); color: #fff; }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       1. UTILITY TOP BAR
+       ═══════════════════════════════════════════════════════════════════ */
+    .topbar {
+      height: var(--topbar-h);
+      background: var(--clr-gunmetal-mid);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      align-items: center;
+      position: relative;
+      z-index: 1000;
+    }
+    .topbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .topbar__left,
+    .topbar__right {
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+    .topbar__item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-sub);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--clr-chrome);
+      text-transform: uppercase;
+    }
+    .topbar__item svg { flex-shrink: 0; color: var(--clr-orange); }
+    .topbar__item strong { color: var(--clr-white); }
+    .topbar__badge {
+      background: var(--clr-orange);
+      color: #fff;
+      font-family: var(--font-sub);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.22rem 0.65rem;
+      border-radius: 2px;
+    }
+    .topbar__divider {
+      width: 1px;
+      height: 16px;
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       2. MAIN HEADER
+       ═══════════════════════════════════════════════════════════════════ */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: var(--clr-steel-dark);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      transition: all var(--transition-mid);
+    }
+    .site-header.is-shrunk {
+      box-shadow: 0 4px 30px rgba(0,0,0,0.6);
+    }
+    .site-header.is-shrunk .header__inner { height: 58px; }
+
+    .header__inner {
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xl);
+      transition: height var(--transition-mid);
+    }
+
+    /* --- Logo --- */
+    .header__logo {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .logo__icon {
+      width: 42px;
+      height: 42px;
+      background: var(--clr-orange);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform var(--transition-fast);
+    }
+    .header__logo:hover .logo__icon { transform: rotate(-6deg) scale(1.05); }
+    .logo__text { display: flex; flex-direction: column; line-height: 1; }
+    .logo__name {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--clr-pure-white);
+    }
+    .logo__tagline {
+      font-family: var(--font-sub);
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--clr-orange);
+    }
+
+    /* --- Search Bar --- */
+    .header__search {
+      flex: 1;
+      max-width: 520px;
+      position: relative;
+    }
+    .search__input {
+      width: 100%;
+      height: 42px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-sm);
+      padding: 0 var(--space-md) 0 44px;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      color: var(--clr-white);
+      outline: none;
+      transition: all var(--transition-fast);
+    }
+    .search__input::placeholder { color: var(--clr-steel-light); }
+    .search__input:focus {
+      background: rgba(255,255,255,0.09);
+      border-color: var(--clr-orange);
+      box-shadow: 0 0 0 3px rgba(232,101,10,0.18);
+    }
+    .search__icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--clr-steel-light);
+      pointer-events: none;
+    }
+    .search__tag {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-sub);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--clr-steel-light);
+      background: rgba(255,255,255,0.06);
+      padding: 2px 7px;
+      border-radius: 2px;
+    }
+
+    /* --- Nav --- */
+    .header__nav {
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+    .nav__link {
+      font-family: var(--font-sub);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--clr-chrome);
+      transition: color var(--transition-fast);
+      position: relative;
+      padding-bottom: 2px;
+    }
+    .nav__link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--clr-orange);
+      transition: width var(--transition-fast);
+    }
+    .nav__link:hover { color: var(--clr-white); }
+    .nav__link:hover::after { width: 100%; }
+
+    /* --- Hamburger --- */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 6px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+    .hamburger span {
+      display: block;
+      height: 2px;
+      background: var(--clr-white);
+      border-radius: 2px;
+      transition: all var(--transition-mid);
+      transform-origin: center;
+    }
+    .hamburger.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.is-open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       MOBILE NAV DRAWER
+       ═══════════════════════════════════════════════════════════════════ */
+    .mobile-nav {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: min(320px, 85vw);
+      height: 100vh;
+      background: var(--clr-steel-dark);
+      z-index: 9999;
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      transition: right var(--transition-slow);
+      border-left: 2px solid var(--clr-orange);
+      overflow-y: auto;
+    }
+    .mobile-nav.is-open { right: 0; }
+    .mobile-nav__overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      z-index: 9998;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-slow);
+      backdrop-filter: blur(3px);
+    }
+    .mobile-nav__overlay.is-open { opacity: 1; pointer-events: all; }
+
+    .mobile-nav__close {
+      align-self: flex-end;
+      background: rgba(255,255,255,0.06);
+      border: none;
+      color: var(--clr-white);
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition-fast);
+    }
+    .mobile-nav__close:hover { background: var(--clr-orange); }
+    .mobile-nav__links { display: flex; flex-direction: column; gap: 4px; }
+    .mobile-nav__link {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: 0.85rem var(--space-md);
+      font-family: var(--font-sub);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--clr-chrome);
+      border-radius: var(--radius-sm);
+      transition: all var(--transition-fast);
+    }
+    .mobile-nav__link:hover {
+      background: rgba(255,255,255,0.06);
+      color: var(--clr-white);
+      padding-left: 1.4rem;
+    }
+    .mobile-nav__contact {
+      margin-top: auto;
+      padding-top: var(--space-lg);
+      border-top: var(--border-rule);
+    }
+    .mobile-nav__contact p {
+      font-size: 0.8rem;
+      color: var(--clr-chrome);
+      margin-bottom: 4px;
+    }
+    .mobile-nav__contact a {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      color: var(--clr-orange);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       3. HERO SECTION
+       ═══════════════════════════════════════════════════════════════════ */
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Background image with parallax feel */
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=1600&q=80');
+      background-size: cover;
+      background-position: center 40%;
+      transform: scale(1.05);
+      transition: transform 0.1s linear;
+    }
+
+    /* Multi-layer overlay for industrial depth */
+    .hero__overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(105deg, rgba(26,31,36,0.97) 0%, rgba(26,31,36,0.82) 45%, rgba(26,31,36,0.35) 100%),
+        linear-gradient(to top, rgba(26,31,36,0.9) 0%, transparent 50%);
+    }
+
+    /* Industrial grid texture overlay */
+    .hero__grid-texture {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+    }
+
+    .hero__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: rgba(232,101,10,0.12);
+      border: 1px solid rgba(232,101,10,0.3);
+      border-radius: 2px;
+      padding: 0.3rem 0.9rem;
+      font-family: var(--font-sub);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--clr-orange);
+      margin-bottom: var(--space-lg);
+    }
+
+    .hero__title {
+      font-family: var(--font-heading);
+      font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 1.05;
+      color: var(--clr-pure-white);
+      margin-bottom: var(--space-lg);
+    }
+    .hero__title .accent { color: var(--clr-orange); }
+    .hero__title .underline-accent {
+      position: relative;
+      display: inline-block;
+    }
+    .hero__title .underline-accent::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--clr-orange);
+      opacity: 0.6;
+    }
+
+    .hero__sub {
+      font-size: clamp(0.95rem, 1.6vw, 1.12rem);
+      color: var(--clr-smoke);
+      line-height: 1.7;
+      max-width: 52ch;
+      margin-bottom: var(--space-xl);
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .hero__stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xl);
+    }
+    .hero__stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stat__number {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--clr-orange);
+      line-height: 1;
+    }
+    .stat__label {
+      font-family: var(--font-sub);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--clr-chrome);
+    }
+    .hero__stat-divider {
+      width: 1px;
+      height: 40px;
+      background: rgba(255,255,255,0.12);
+      align-self: center;
+    }
+
+    /* Floating info card on hero right */
+    .hero__info-card {
+      position: absolute;
+      right: 0;
+      bottom: var(--space-2xl);
+      width: 260px;
+      background: var(--clr-steel-dark);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-left: 3px solid var(--clr-orange);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      z-index: 2;
+      backdrop-filter: blur(8px);
+    }
+    .info-card__title {
+      font-family: var(--font-sub);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--clr-orange);
+      margin-bottom: var(--space-md);
+    }
+    .info-card__row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .info-card__row:last-child { margin-bottom: 0; }
+    .info-card__row svg { flex-shrink: 0; margin-top: 2px; color: var(--clr-orange); }
+    .info-card__text {
+      font-size: 0.82rem;
+      color: var(--clr-smoke);
+      line-height: 1.45;
+    }
+    .info-card__text strong {
+      display: block;
+      color: var(--clr-white);
+      font-weight: 600;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       4. CATEGORY GRID
+       ═══════════════════════════════════════════════════════════════════ */
+    .categories { background: var(--clr-gunmetal-mid); }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+
+    .category-card {
+      background: var(--clr-steel-dark);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius-md);
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all var(--transition-mid);
+      text-decoration: none;
+    }
+    .category-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--clr-orange);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition-mid);
+    }
+    .category-card::after {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, rgba(232,101,10,0.06) 0%, transparent 70%);
+      transition: all var(--transition-mid);
+    }
+    .category-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-raise);
+      border-color: rgba(232,101,10,0.25);
+    }
+    .category-card:hover::before { transform: scaleX(1); }
+    .category-card:hover::after {
+      top: -20px;
+      right: -20px;
+      width: 180px;
+      height: 180px;
+    }
+
+    .category-card__icon {
+      width: 52px;
+      height: 52px;
+      background: rgba(232,101,10,0.1);
+      border: 1px solid rgba(232,101,10,0.2);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--clr-orange);
+      transition: all var(--transition-fast);
+    }
+    .category-card:hover .category-card__icon {
+      background: var(--clr-orange);
+      color: var(--clr-pure-white);
+      transform: scale(1.05);
+    }
+
+    .category-card__name {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--clr-pure-white);
+    }
+
+    .category-card__desc {
+      font-size: 0.83rem;
+      color: var(--clr-chrome);
+      line-height: 1.55;
+    }
+
+    .category-card__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: var(--space-md);
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .category-card__count {
+      font-family: var(--font-sub);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--clr-steel-light);
+    }
+    .category-card__arrow {
+      color: var(--clr-orange);
+      opacity: 0;
+      transform: translateX(-6px);
+      transition: all var(--transition-fast);
+    }
+    .category-card:hover .category-card__arrow { opacity: 1; transform: translateX(0); }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       5. B2B ADVANTAGE STRIP
+       ═══════════════════════════════════════════════════════════════════ */
+    .advantage-strip {
+      background: var(--clr-orange);
+      padding-block: var(--space-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    .advantage-strip::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -55deg,
+        transparent,
+        transparent 30px,
+        rgba(255,255,255,0.04) 30px,
+        rgba(255,255,255,0.04) 60px
+      );
+    }
+    .advantage-strip .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      position: relative;
+      z-index: 1;
+    }
+    .advantage-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .advantage-item__icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .advantage-item__text { display: flex; flex-direction: column; }
+    .advantage-item__title {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--clr-pure-white);
+    }
+    .advantage-item__sub {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.75);
+      font-weight: 400;
+    }
+    .advantage-strip__divider {
+      width: 1px;
+      height: 44px;
+      background: rgba(255,255,255,0.2);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       BRANDS / TRUSTED PARTNERS STRIP
+       ═══════════════════════════════════════════════════════════════════ */
+    .brands-strip { background: var(--clr-gunmetal); padding-block: var(--space-xl); }
+    .brands-strip .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+    .brands-label {
+      font-family: var(--font-sub);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--clr-steel-light);
+    }
+    .brands-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xl);
+    }
+    .brand-item {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.25);
+      transition: color var(--transition-fast);
+      cursor: default;
+      user-select: none;
+    }
+    .brand-item:hover { color: rgba(255,255,255,0.55); }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       6. BULK QUOTE BUILDER
+       ═══════════════════════════════════════════════════════════════════ */
+    .quote-builder {
+      background: var(--clr-gunmetal-mid);
+      position: relative;
+      overflow: hidden;
+    }
+    .quote-builder::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 49px,
+          rgba(255,255,255,0.02) 49px,
+          rgba(255,255,255,0.02) 50px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 49px,
+          rgba(255,255,255,0.02) 49px,
+          rgba(255,255,255,0.02) 50px
+        );
+      pointer-events: none;
+    }
+
+    .quote-builder .container { position: relative; z-index: 1; }
+
+    .quote-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-2xl);
+      margin-top: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Left: Form Panel */
+    .quote-form-panel {
+      background: var(--clr-steel-dark);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: var(--space-lg);
+    }
+    .form-label {
+      font-family: var(--font-sub);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--clr-chrome);
+    }
+    .form-control {
+      height: 46px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-sm);
+      padding: 0 var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--clr-white);
+      outline: none;
+      transition: all var(--transition-fast);
+      width: 100%;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .form-control:focus {
+      border-color: var(--clr-orange);
+      background: rgba(255,255,255,0.07);
+      box-shadow: 0 0 0 3px rgba(232,101,10,0.15);
+    }
+    select.form-control {
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238fa0af' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 40px;
+    }
+    select.form-control option {
+      background: var(--clr-steel-dark);
+      color: var(--clr-white);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+    }
+
+    .add-btn-wrapper { margin-top: var(--space-md); }
+
+    /* Right: Quote List Panel */
+    .quote-list-panel {
+      background: var(--clr-steel-dark);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: sticky;
+      top: calc(var(--topbar-h) + var(--header-h) + var(--space-md));
+    }
+
+    .quote-list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-lg) var(--space-xl);
+      background: var(--clr-gunmetal);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .quote-list-title {
+      font-family: var(--font-sub);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--clr-chrome);
+    }
+    .quote-counter {
+      background: var(--clr-orange);
+      color: #fff;
+      font-family: var(--font-sub);
+      font-size: 0.7rem;
+      font-weight: 700;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quote-list-body {
+      padding: var(--space-md);
+      min-height: 200px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .quote-list-body::-webkit-scrollbar { width: 4px; }
+    .quote-list-body::-webkit-scrollbar-track { background: transparent; }
+    .quote-list-body::-webkit-scrollbar-thumb { background: var(--clr-steel); border-radius: 2px; }
+
+    /* Empty state */
+    .quote-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+      padding: var(--space-xl);
+      text-align: center;
+      color: var(--clr-steel-light);
+    }
+    .quote-empty p {
+      font-size: 0.85rem;
+      color: var(--clr-steel-light);
+    }
+
+    /* Quote item */
+    .quote-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      animation: slideInItem 0.3s cubic-bezier(0.25,0.46,0.45,0.94) both;
+    }
+    @keyframes slideInItem {
+      from { opacity: 0; transform: translateX(20px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    .quote-item__num {
+      width: 24px;
+      height: 24px;
+      background: var(--clr-orange);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .quote-item__info { flex: 1; min-width: 0; }
+    .quote-item__cat {
+      font-family: var(--font-sub);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--clr-white);
+    }
+    .quote-item__details {
+      font-size: 0.78rem;
+      color: var(--clr-chrome);
+      margin-top: 2px;
+    }
+    .quote-item__remove {
+      background: none;
+      border: none;
+      color: var(--clr-steel-light);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      transition: all var(--transition-fast);
+    }
+    .quote-item__remove:hover { color: #e53e3e; background: rgba(229,62,62,0.1); }
+
+    .quote-list-footer {
+      padding: var(--space-lg) var(--space-xl);
+      border-top: 1px solid rgba(255,255,255,0.07);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Whatsapp submit button */
+    .btn--whatsapp {
+      background: #25D366;
+      color: #fff;
+      width: 100%;
+      justify-content: center;
+    }
+    .btn--whatsapp:hover { background: #22c55e; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,0.3); }
+    .btn--whatsapp:disabled { background: var(--clr-steel); color: var(--clr-steel-light); cursor: not-allowed; transform: none; box-shadow: none; }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       WHY CHOOSE US / FEATURES SECTION
+       ═══════════════════════════════════════════════════════════════════ */
+    .why-us { background: var(--clr-gunmetal); }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .feature-card {
+      padding: var(--space-xl);
+      background: var(--clr-gunmetal-mid);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius-md);
+      position: relative;
+      transition: all var(--transition-mid);
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: var(--space-xl);
+      width: 40px;
+      height: 3px;
+      background: var(--clr-orange);
+      border-radius: 0 0 2px 2px;
+    }
+    .feature-card:hover {
+      background: var(--clr-steel-dark);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card);
+    }
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      color: var(--clr-orange);
+      margin-bottom: var(--space-md);
+    }
+    .feature-title {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--clr-white);
+      margin-bottom: var(--space-sm);
+    }
+    .feature-desc {
+      font-size: 0.875rem;
+      color: var(--clr-chrome);
+      line-height: 1.65;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       CTA BANNER
+       ═══════════════════════════════════════════════════════════════════ */
+    .cta-banner {
+      background: var(--clr-steel-dark);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      right: -100px;
+      top: -100px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(232,101,10,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .cta-banner .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xl);
+      flex-wrap: wrap;
+      padding-block: var(--space-2xl);
+      position: relative;
+      z-index: 1;
+    }
+    .cta-banner__content { max-width: 600px; }
+    .cta-banner__title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--clr-pure-white);
+      line-height: 1.1;
+      margin-bottom: var(--space-sm);
+    }
+    .cta-banner__sub {
+      font-size: 1rem;
+      color: var(--clr-chrome);
+    }
+    .cta-banner__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       7. FOOTER
+       ═══════════════════════════════════════════════════════════════════ */
+    .site-footer {
+      background: #0f1318;
+      border-top: 2px solid var(--clr-orange);
+    }
+
+    .footer-main {
+      padding-block: var(--space-3xl);
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: var(--space-2xl);
+    }
+
+    /* Brand column */
+    .footer-brand__logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: var(--space-lg);
+      text-decoration: none;
+    }
+    .footer-brand__desc {
+      font-size: 0.875rem;
+      color: var(--clr-chrome);
+      line-height: 1.7;
+      margin-bottom: var(--space-lg);
+    }
+    .footer-brand__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .footer-tag {
+      font-family: var(--font-sub);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 2px;
+      color: var(--clr-steel-light);
+    }
+
+    /* Footer columns */
+    .footer-col__title {
+      font-family: var(--font-sub);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--clr-orange);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid rgba(232,101,10,0.2);
+    }
+    .footer-links { display: flex; flex-direction: column; gap: var(--space-sm); }
+    .footer-link {
+      font-size: 0.875rem;
+      color: var(--clr-chrome);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all var(--transition-fast);
+      text-decoration: none;
+    }
+    .footer-link:hover { color: var(--clr-orange); padding-left: 4px; }
+    .footer-link svg { flex-shrink: 0; }
+
+    /* Contact info */
+    .footer-contact { display: flex; flex-direction: column; gap: var(--space-md); }
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .contact-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(232,101,10,0.1);
+      border: 1px solid rgba(232,101,10,0.2);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--clr-orange);
+      flex-shrink: 0;
+    }
+    .contact-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .contact-label {
+      font-family: var(--font-sub);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--clr-steel-light);
+    }
+    .contact-value {
+      font-size: 0.88rem;
+      color: var(--clr-smoke);
+      line-height: 1.45;
+    }
+    .contact-value a {
+      color: var(--clr-white);
+      font-weight: 600;
+      text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+    .contact-value a:hover { color: var(--clr-orange); }
+
+    /* Map section */
+    .footer-map {
+      padding-bottom: var(--space-xl);
+    }
+    .footer-map__title {
+      font-family: var(--font-sub);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--clr-orange);
+      margin-bottom: var(--space-md);
+    }
+    .map-wrapper {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.07);
+      position: relative;
+    }
+    .map-wrapper iframe {
+      width: 100%;
+      height: 240px;
+      display: block;
+      filter: grayscale(0.6) contrast(1.1) brightness(0.85);
+    }
+    .map-overlay-badge {
+      position: absolute;
+      bottom: var(--space-md);
+      left: var(--space-md);
+      background: var(--clr-gunmetal);
+      border: 1px solid rgba(232,101,10,0.4);
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-sub);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--clr-white);
+      pointer-events: none;
+    }
+    .map-overlay-badge::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--clr-success);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.4); }
+    }
+
+    /* Footer bottom bar */
+    .footer-bottom {
+      background: rgba(0,0,0,0.4);
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding-block: var(--space-lg);
+    }
+    .footer-bottom .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+    .footer-bottom__text {
+      font-size: 0.78rem;
+      color: var(--clr-steel-light);
+    }
+    .footer-bottom__text span { color: var(--clr-chrome); }
+    .footer-bottom__links {
+      display: flex;
+      gap: var(--space-lg);
+    }
+    .footer-bottom__link {
+      font-size: 0.75rem;
+      color: var(--clr-steel-light);
+      transition: color var(--transition-fast);
+      text-decoration: none;
+    }
+    .footer-bottom__link:hover { color: var(--clr-orange); }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       SCROLL TO TOP BUTTON
+       ═══════════════════════════════════════════════════════════════════ */
+    .scroll-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 44px;
+      height: 44px;
+      background: var(--clr-orange);
+      border: none;
+      border-radius: var(--radius-sm);
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 888;
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      transition: all var(--transition-mid);
+      box-shadow: var(--shadow-glow-o);
+    }
+    .scroll-top.is-visible { opacity: 1; transform: translateY(0); pointer-events: all; }
+    .scroll-top:hover { background: var(--clr-orange-bright); transform: translateY(-3px); }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       WHATSAPP FLOAT
+       ═══════════════════════════════════════════════════════════════════ */
+    .wa-float {
+      position: fixed;
+      bottom: 5.5rem;
+      right: 2rem;
+      width: 50px;
+      height: 50px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 888;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      transition: all var(--transition-mid);
+      text-decoration: none;
+    }
+    .wa-float:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(37,211,102,0.5); }
+    .wa-float-pulse {
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid rgba(37,211,102,0.4);
+      animation: wa-pulse 2s ease-out infinite;
+    }
+    @keyframes wa-pulse {
+      0%   { transform: scale(1);   opacity: 1; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       NOTIFICATION TOAST
+       ═══════════════════════════════════════════════════════════════════ */
+    .toast {
+      position: fixed;
+      top: calc(var(--topbar-h) + var(--header-h) + 1rem);
+      right: var(--space-lg);
+      background: var(--clr-steel-dark);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-left: 3px solid var(--clr-success);
+      border-radius: var(--radius-sm);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      z-index: 9990;
+      opacity: 0;
+      transform: translateX(120%);
+      transition: all var(--transition-mid);
+      pointer-events: none;
+      max-width: 320px;
+    }
+    .toast.is-visible { opacity: 1; transform: translateX(0); pointer-events: all; }
+    .toast__icon { color: var(--clr-success); flex-shrink: 0; }
+    .toast__msg { font-size: 0.875rem; color: var(--clr-white); }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       RESPONSIVE
+       ═══════════════════════════════════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .footer-main {
+        grid-template-columns: 1fr 1fr;
+      }
+      .hero__info-card { display: none; }
+      .quote-layout { grid-template-columns: 1fr; }
+      .quote-list-panel { position: static; }
+    }
+
+    @media (max-width: 768px) {
+      :root { --space-3xl: 4rem; --space-2xl: 2.5rem; }
+      .container { padding-inline: var(--space-lg); }
+
+      /* Hide topbar items on mobile */
+      .topbar__item:not(:first-child) { display: none; }
+      .topbar__divider { display: none; }
+
+      /* Header: hide nav, show hamburger */
+      .header__nav,
+      .header__search,
+      .btn--quote-header { display: none; }
+      .hamburger { display: flex; }
+      .header__inner { justify-content: space-between; }
+
+      /* Hero */
+      .hero { min-height: 85vh; }
+      .hero__stats { gap: var(--space-lg); }
+      .hero__stat-divider { display: none; }
+
+      /* Categories */
+      .category-grid { grid-template-columns: 1fr 1fr; }
+
+      /* Advantage strip */
+      .advantage-strip__divider { display: none; }
+
+      /* Footer */
+      .footer-main { grid-template-columns: 1fr; gap: var(--space-xl); }
+      .footer-bottom .container { flex-direction: column; align-items: flex-start; }
+
+      /* Form row */
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .category-grid { grid-template-columns: 1fr; }
+      .hero__actions { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════════════════
+       MOBILE NAV OVERLAY + DRAWER
+  ════════════════════════════════════════════════════ -->
+  <div class="mobile-nav__overlay" id="navOverlay" aria-hidden="true"></div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" aria-hidden="true">
+    <button class="mobile-nav__close" id="navClose" aria-label="Close menu">
+      <!-- X icon -->
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="mobile-nav__links">
+      <a href="#categories" class="mobile-nav__link" data-nav-close>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Categories
+      </a>
+      <a href="#quote-builder" class="mobile-nav__link" data-nav-close>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Bulk Quote
+      </a>
+      <a href="#why-us" class="mobile-nav__link" data-nav-close>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Why Choose Us
+      </a>
+      <a href="#footer" class="mobile-nav__link" data-nav-close>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Find Us
+      </a>
+    </div>
+    <div class="mobile-nav__contact">
+      <p>Call us directly</p>
+      <a href="tel:07037367338">0703 736 7338</a>
+    </div>
+  </nav>
+
+  <!-- ════════════════════════════════════════════════════
+       1. UTILITY TOP BAR
+  ════════════════════════════════════════════════════ -->
+  <div class="topbar" role="banner">
+    <div class="container">
+      <div class="topbar__left">
+        <!-- Clock icon -->
+        <div class="topbar__item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Opens <strong>7:00 AM</strong> Mon–Sat</span>
+        </div>
+        <div class="topbar__divider"></div>
+        <!-- Location icon -->
+        <div class="topbar__item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Timber Market, Uyo, Akwa Ibom</span>
+        </div>
+      </div>
+      <div class="topbar__right">
+        <!-- Headset / Contractor Support -->
+        <div class="topbar__item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+          <a href="tel:07037367338">0703 736 7338</a>
+        </div>
+        <div class="topbar__divider"></div>
+        <span class="topbar__badge">Contractor Support</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════
+       2. MAIN HEADER
+  ════════════════════════════════════════════════════ -->
+  <header class="site-header" id="siteHeader" role="banner">
+    <div class="container">
+      <div class="header__inner">
+
+        <!-- Logo -->
+        <a href="#" class="header__logo" aria-label="King Ebyco Global Ventures — Home">
+          <div class="logo__icon" aria-hidden="true">
+            <!-- Pipe/wrench emblem SVG -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+            </svg>
+          </div>
+          <div class="logo__text">
+            <span class="logo__name">King Ebyco</span>
+            <span class="logo__tagline">Global Ventures</span>
+          </div>
+        </a>
+
+        <!-- Search Bar -->
+        <div class="header__search" role="search">
+          <label for="siteSearch" class="sr-only">Search products by SKU or name</label>
+          <svg class="search__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="siteSearch" class="search__input" placeholder="Search products by SKU or name…" autocomplete="off" />
+          <span class="search__tag">SKU / Name</span>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <nav class="header__nav" aria-label="Primary navigation">
+          <a href="#categories" class="nav__link">Categories</a>
+          <a href="#quote-builder" class="nav__link">Bulk Quote</a>
+          <a href="#why-us" class="nav__link">About</a>
+          <a href="#footer" class="nav__link">Contact</a>
+        </nav>
+
+        <!-- Request Quote CTA -->
+        <a href="#quote-builder" class="btn btn--primary btn--quote-header" aria-label="Request Bulk Quote">
+          <!-- Document icon -->
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+          Request Bulk Quote
+        </a>
+
+        <!-- Mobile Hamburger -->
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ════════════════════════════════════════════════════
+         3. HERO SECTION
+    ════════════════════════════════════════════════════ -->
+    <section class="hero" id="hero" aria-label="Hero">
+      <div class="hero__bg" id="heroBg" aria-hidden="true"></div>
+      <div class="hero__overlay" aria-hidden="true"></div>
+      <div class="hero__grid-texture" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero__content">
+          <div class="hero__eyebrow" aria-label="Location badge">
+            <!-- Map pin -->
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Uyo, Akwa Ibom &nbsp;·&nbsp; Est. Since Inception
+          </div>
+
+          <h1 class="hero__title">
+            Akwa Ibom's<br/>
+            <span class="underline-accent">Premier Plumbing</span><br/>
+            &amp; <span class="accent">Industrial Supply Hub</span>
+          </h1>
+
+          <p class="hero__sub">
+            Supplying top-grade pipes, fittings, valves, and sanitary wares to contractors, developers, and builders across the state. Wholesale pricing. On-site delivery. 100% genuine brands.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#categories" class="btn btn--primary btn--lg">
+              <!-- Grid icon -->
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+              View Categories
+            </a>
+            <a href="#quote-builder" class="btn btn--secondary btn--lg">
+              <!-- Building / contractor icon -->
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              Open Contractor Account
+            </a>
+          </div>
+
+          <!-- Hero stats -->
+          <div class="hero__stats" aria-label="Key business statistics">
+            <div class="hero__stat-item">
+              <span class="stat__number">500+</span>
+              <span class="stat__label">Product SKUs</span>
+            </div>
+            <div class="hero__stat-divider" aria-hidden="true"></div>
+            <div class="hero__stat-item">
+              <span class="stat__number">200+</span>
+              <span class="stat__label">Contractors Served</span>
+            </div>
+            <div class="hero__stat-divider" aria-hidden="true"></div>
+            <div class="hero__stat-item">
+              <span class="stat__number">24hr</span>
+              <span class="stat__label">Quote Response</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating contact card (desktop only) -->
+        <aside class="hero__info-card" aria-label="Quick contact">
+          <div class="info-card__title">
+            <!-- Phone icon -->
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:inline-block;vertical-align:middle;margin-right:4px;color:inherit;" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.62 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Quick Contact
+          </div>
+          <div class="info-card__row">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.62 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <div class="info-card__text">
+              <strong><a href="tel:07037367338" style="color:inherit;text-decoration:none;">0703 736 7338</a></strong>
+              Available 7AM – 6PM
+            </div>
+          </div>
+          <div class="info-card__row">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <div class="info-card__text">
+              <strong>Mon – Sat: 7:00 AM</strong>
+              Opens early for contractors
+            </div>
+          </div>
+          <div class="info-card__row">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div class="info-card__text">
+              <strong>Timber Market, Uyo</strong>
+              Opp. Ibom Mantel
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════
+         4. CATEGORY GRID
+    ════════════════════════════════════════════════════ -->
+    <section class="categories section" id="categories" aria-labelledby="cat-title">
+      <div class="container">
+        <span class="section-label">What We Supply</span>
+        <h2 class="section-title" id="cat-title">Product <span>Categories</span></h2>
+        <p class="section-sub">From foundation to finish — every plumbing and construction supply you need, stocked in bulk.</p>
+
+        <div class="category-grid" role="list">
+
+          <!-- Pipes & Tubes -->
+          <article class="category-card" role="listitem" aria-label="Pipes and Tubes category">
+            <div class="category-card__icon" aria-hidden="true">
+              <!-- Pipe icon (custom SVG) -->
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <rect x="2" y="9" width="20" height="6" rx="3"/>
+                <line x1="12" y1="9" x2="12" y2="15"/>
+                <line x1="7" y1="9" x2="7" y2="15"/>
+                <line x1="17" y1="9" x2="17" y2="15"/>
+              </svg>
+            </div>
+            <div class="category-card__name">Pipes &amp; Tubes</div>
+            <p class="category-card__desc">PVC, PPR, HDPE, GI, and steel pipes in all schedules and pressure ratings for domestic, commercial, and industrial use.</p>
+            <div class="category-card__footer">
+              <span class="category-card__count">120+ SKUs</span>
+              <span class="category-card__arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </span>
+            </div>
+          </article>
+
+          <!-- Valves & Fittings -->
+          <article class="category-card" role="listitem" aria-label="Valves and Fittings category">
+            <div class="category-card__icon" aria-hidden="true">
+              <!-- Settings/valve icon -->
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.07 4.93l-1.41 1.41M5.34 18.66l-1.41 1.41M22 12h-2M4 12H2M19.07 19.07l-1.41-1.41M5.34 5.34L3.93 3.93M12 22v-2M12 4V2"/>
+              </svg>
+            </div>
+            <div class="category-card__name">Valves &amp; Fittings</div>
+            <p class="category-card__desc">Ball valves, gate valves, check valves, elbows, tees, reducers, couplings — in PVC, brass, stainless and cast iron.</p>
+            <div class="category-card__footer">
+              <span class="category-card__count">200+ SKUs</span>
+              <span class="category-card__arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </span>
+            </div>
+          </article>
+
+          <!-- Water Pumps -->
+          <article class="category-card" role="listitem" aria-label="Water Pumps category">
+            <div class="category-card__icon" aria-hidden="true">
+              <!-- Pump/zap icon -->
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </div>
+            <div class="category-card__name">Water Pumps</div>
+            <p class="category-card__desc">Submersible, centrifugal, booster, and sewage pumps from Pedrollo, DAB, Grundfos and other certified manufacturers.</p>
+            <div class="category-card__footer">
+              <span class="category-card__count">60+ Models</span>
+              <span class="category-card__arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </span>
+            </div>
+          </article>
+
+          <!-- Sanitary Wares -->
+          <article class="category-card" role="listitem" aria-label="Sanitary Wares category">
+            <div class="category-card__icon" aria-hidden="true">
+              <!-- Droplet/faucet icon -->
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+              </svg>
+            </div>
+            <div class="category-card__name">Sanitary Wares</div>
+            <p class="category-card__desc">WCs, cisterns, basins, shower trays, bath tubs, faucets, mixers, and complete bathroom sets for residential and hotel projects.</p>
+            <div class="category-card__footer">
+              <span class="category-card__count">150+ Items</span>
+              <span class="category-card__arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </span>
+            </div>
+          </article>
+
+          <!-- Water Tanks & Storage -->
+          <article class="category-card" role="listitem" aria-label="Water Tanks and Storage category">
+            <div class="category-card__icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <rect x="3" y="7" width="18" height="14" rx="2"/>
+                <path d="M3 11h18"/>
+                <path d="M8 7V5a2 2 0 0 1 4 0v2"/>
+              </svg>
+            </div>
+            <div class="category-card__name">Tanks &amp; Storage</div>
+            <p class="category-card__desc">Polytank, metal overhead, underground, and sectional water storage tanks in capacities from 500L to 50,000L.</p>
+            <div class="category-card__footer">
+              <span class="category-card__count">30+ Types</span>
+              <span class="category-card__arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </span>
+            </div>
+          </article>
+
+          <!-- Construction Tools -->
+          <article class="category-card" role="listitem" aria-label="Construction Tools and Accessories">
+            <div class="category-card__icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+              </svg>
+            </div>
+            <div class="category-card__name">Tools &amp; Accessories</div>
+            <p class="category-card__desc">Pipe cutters, threading machines, pressure gauges, insulation tape, joint compound, and professional plumbing hand tools.</p>
+            <div class="category-card__footer">
+              <span class="category-card__count">80+ Items</span>
+              <span class="category-card__arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════
+         5. B2B ADVANTAGE STRIP
+    ════════════════════════════════════════════════════ -->
+    <div class="advantage-strip" role="region" aria-label="Key business advantages">
+      <div class="container">
+
+        <div class="advantage-item">
+          <div class="advantage-item__icon" aria-hidden="true">
+            <!-- Tag/price icon -->
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          </div>
+          <div class="advantage-item__text">
+            <span class="advantage-item__title">Direct Manufacturer Pricing</span>
+            <span class="advantage-item__sub">No middleman. Wholesale rates for contractors.</span>
+          </div>
+        </div>
+
+        <div class="advantage-strip__divider" aria-hidden="true"></div>
+
+        <div class="advantage-item">
+          <div class="advantage-item__icon" aria-hidden="true">
+            <!-- Truck icon -->
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <div class="advantage-item__text">
+            <span class="advantage-item__title">On-Site Delivery in Uyo</span>
+            <span class="advantage-item__sub">Bulk orders delivered directly to your project site.</span>
+          </div>
+        </div>
+
+        <div class="advantage-strip__divider" aria-hidden="true"></div>
+
+        <div class="advantage-item">
+          <div class="advantage-item__icon" aria-hidden="true">
+            <!-- Shield check icon -->
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </div>
+          <div class="advantage-item__text">
+            <span class="advantage-item__title">100% Genuine Brands</span>
+            <span class="advantage-item__sub">Certified authentic products. Zero counterfeit policy.</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════
+         TRUSTED BRANDS STRIP
+    ════════════════════════════════════════════════════ -->
+    <div class="brands-strip" role="region" aria-label="Brands we stock">
+      <div class="container">
+        <p class="brands-label">Brands We Stock</p>
+        <ul class="brands-list" aria-label="Brand list">
+          <li class="brand-item">Elegance</li>
+          <li class="brand-item">·</li>
+          <li class="brand-item">Bello</li>
+          <li class="brand-item">·</li>
+          <li class="brand-item">Pedrollo</li>
+          <li class="brand-item">·</li>
+          <li class="brand-item">Prince Pipe</li>
+          <li class="brand-item">·</li>
+          <li class="brand-item">DAB Pumps</li>
+          <li class="brand-item">·</li>
+          <li class="brand-item">Grohe</li>
+          <li class="brand-item">·</li>
+          <li class="brand-item">Polytank</li>
+          <li class="brand-item">·</li>
+          <li class="brand-item">Rinnai</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════
+         6. BULK QUOTE BUILDER
+    ════════════════════════════════════════════════════ -->
+    <section class="quote-builder section" id="quote-builder" aria-labelledby="quote-title">
+      <div class="container">
+        <span class="section-label">Contractor Portal</span>
+        <h2 class="section-title" id="quote-title">Bulk Quote <span>Builder</span></h2>
+        <p class="section-sub">Build your materials list, submit via WhatsApp, and receive a competitive wholesale quote within 24 hours.</p>
+
+        <div class="quote-layout">
+
+          <!-- LEFT: Form Panel -->
+          <div class="quote-form-panel" aria-label="Add items to quote">
+            <div class="form-group">
+              <label class="form-label" for="qCategory">Product Category</label>
+              <select id="qCategory" class="form-control" aria-required="true">
+                <option value="" disabled selected>— Select a Category —</option>
+                <option value="Pipes &amp; Tubes">Pipes &amp; Tubes</option>
+                <option value="PVC Pipes">PVC Pipes (PN10 / PN16)</option>
+                <option value="PPR Pipes">PPR Hot &amp; Cold Pipes</option>
+                <option value="HDPE Pipes">HDPE Pressure Pipes</option>
+                <option value="GI Pipes">Galvanised Iron (GI) Pipes</option>
+                <option value="Ball Valves">Ball Valves (Brass / PVC)</option>
+                <option value="Gate Valves">Gate Valves</option>
+                <option value="Check Valves">Check / Non-Return Valves</option>
+                <option value="PVC Fittings">PVC Pipe Fittings</option>
+                <option value="Brass Fittings">Brass Compression Fittings</option>
+                <option value="Submersible Pumps">Submersible Water Pumps</option>
+                <option value="Surface Pumps">Surface / Centrifugal Pumps</option>
+                <option value="Booster Pumps">Pressure Booster Pumps</option>
+                <option value="Water Closets">Water Closets (WC / Toilet Sets)</option>
+                <option value="Wash Basins">Wash Basins &amp; Pedestals</option>
+                <option value="Shower Systems">Shower &amp; Mixer Sets</option>
+                <option value="Faucets &amp; Taps">Faucets &amp; Tap Fittings</option>
+                <option value="Water Tanks">Overhead Water Tanks</option>
+                <option value="Underground Tanks">Underground Storage Tanks</option>
+                <option value="Plumbing Tools">Plumbing Tools &amp; Accessories</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="qQty">Estimated Quantity</label>
+                <input type="number" id="qQty" class="form-control" placeholder="e.g. 50" min="1" aria-required="true" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="qUnit">Unit</label>
+                <select id="qUnit" class="form-control">
+                  <option value="Pieces">Pieces</option>
+                  <option value="Metres">Metres</option>
+                  <option value="Bundles">Bundles</option>
+                  <option value="Sets">Sets</option>
+                  <option value="Rolls">Rolls</option>
+                  <option value="Cartons">Cartons</option>
+                  <option value="Bags">Bags</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="qSpec">Specification / Notes <span style="font-weight:400;color:var(--clr-steel-light)">(Optional)</span></label>
+              <input type="text" id="qSpec" class="form-control" placeholder="e.g. 4-inch diameter, PN10, blue colour…" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="qName">Your Name / Company</label>
+              <input type="text" id="qName" class="form-control" placeholder="e.g. Okon Builders Ltd." />
+            </div>
+
+            <div class="add-btn-wrapper">
+              <button class="btn btn--primary" id="addToQuoteBtn" style="width:100%;justify-content:center;" aria-label="Add item to quote list">
+                <!-- Plus icon -->
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add to Quote List
+              </button>
+            </div>
+          </div>
+
+          <!-- RIGHT: Quote List Panel -->
+          <div class="quote-list-panel" aria-live="polite" aria-label="Current quote list">
+            <div class="quote-list-header">
+              <span class="quote-list-title">Your Quote Request</span>
+              <span class="quote-counter" id="quoteCounter" aria-label="Number of items in quote">0</span>
+            </div>
+
+            <div class="quote-list-body" id="quoteListBody" role="list">
+              <!-- Empty state -->
+              <div class="quote-empty" id="quoteEmpty" aria-label="Quote list is empty">
+                <!-- Inbox icon -->
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" style="color:var(--clr-steel);" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+                <p>Your quote list is empty.<br/>Add products using the form.</p>
+              </div>
+              <!-- Items will be injected here by JS -->
+            </div>
+
+            <div class="quote-list-footer">
+              <button
+                class="btn btn--whatsapp"
+                id="submitQuoteBtn"
+                disabled
+                aria-label="Submit quote to WhatsApp"
+                title="Add items to enable WhatsApp submission"
+              >
+                <!-- WhatsApp SVG icon -->
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                Submit Quote via WhatsApp
+              </button>
+
+              <button class="btn btn--ghost" id="clearQuoteBtn" style="width:100%;justify-content:center;display:none;" aria-label="Clear all quote items">
+                <!-- Trash icon -->
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                Clear All Items
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════
+         WHY CHOOSE US
+    ════════════════════════════════════════════════════ -->
+    <section class="why-us section" id="why-us" aria-labelledby="why-title">
+      <div class="container">
+        <span class="section-label">Our Promise</span>
+        <h2 class="section-title" id="why-title">Why Contractors <span>Trust Us</span></h2>
+
+        <div class="features-grid">
+
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </div>
+            <h3 class="feature-title">Certified Quality</h3>
+            <p class="feature-desc">Every product is sourced from certified manufacturers and passes our in-house quality inspection before hitting the floor.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
+            <h3 class="feature-title">State-wide Delivery</h3>
+            <p class="feature-desc">Bulk orders delivered to construction sites across Uyo, Ikot Ekpene, Eket, Oron, and all 31 LGAs in Akwa Ibom State.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <h3 class="feature-title">Flexible Credit Terms</h3>
+            <p class="feature-desc">Approved contractor accounts enjoy flexible payment terms, volume discounts, and dedicated account management.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3 class="feature-title">Contractor First</h3>
+            <p class="feature-desc">Over 200 registered contractors. Early opening at 7AM. Priority order processing. A dedicated sales team that understands site requirements.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3 class="feature-title">Extensive Stock Depth</h3>
+            <p class="feature-desc">500+ SKUs maintained in stock at all times. No back-orders on critical items. Your project never stalls for supplies.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.62 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <h3 class="feature-title">24hr Quote Response</h3>
+            <p class="feature-desc">Submit your materials list via WhatsApp or walk in. Our experienced sales team prepares accurate, itemised quotes within 24 hours.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════
+         CTA BANNER
+    ════════════════════════════════════════════════════ -->
+    <div class="cta-banner" role="region" aria-label="Call to action">
+      <div class="container">
+        <div class="cta-banner__content">
+          <h2 class="cta-banner__title">Ready to Equip<br/>Your Next Project?</h2>
+          <p class="cta-banner__sub">Join hundreds of contractors and builders who rely on King Ebyco for every supply.</p>
+        </div>
+        <div class="cta-banner__actions">
+          <a href="tel:07037367338" class="btn btn--primary btn--lg">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.62 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Call Now: 0703 736 7338
+          </a>
+          <a href="#quote-builder" class="btn btn--secondary btn--lg">
+            Build a Quote List
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ════════════════════════════════════════════════════
+       7. FOOTER
+  ════════════════════════════════════════════════════ -->
+  <footer class="site-footer" id="footer" aria-label="Site footer">
+
+    <div class="container">
+      <div class="footer-main">
+
+        <!-- Brand Column -->
+        <div class="footer-brand">
+          <a href="#" class="footer-brand__logo" aria-label="King Ebyco — Home">
+            <div class="logo__icon" style="width:36px;height:36px;" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <div class="logo__text">
+              <span class="logo__name">King Ebyco</span>
+              <span class="logo__tagline">Global Ventures</span>
+            </div>
+          </a>
+          <p class="footer-brand__desc">
+            Akwa Ibom's most trusted industrial plumbing and construction supply distributor. Supplying genuine products at wholesale prices to contractors, developers, and homeowners since inception.
+          </p>
+          <div class="footer-brand__tags">
+            <span class="footer-tag">Wholesale Distributor</span>
+            <span class="footer-tag">Plumbing Supply</span>
+            <span class="footer-tag">Industrial Supply</span>
+            <span class="footer-tag">Uyo, Akwa Ibom</span>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h3 class="footer-col__title">Quick Links</h3>
+          <ul class="footer-links">
+            <li>
+              <a href="#categories" class="footer-link">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                Product Categories
+              </a>
+            </li>
+            <li>
+              <a href="#quote-builder" class="footer-link">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                Bulk Quote Builder
+              </a>
+            </li>
+            <li>
+              <a href="#why-us" class="footer-link">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                Why Choose Us
+              </a>
+            </li>
+            <li>
+              <a href="#hero" class="footer-link">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                About King Ebyco
+              </a>
+            </li>
+            <li>
+              <a href="tel:07037367338" class="footer-link">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                Contact Us
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Operating Hours -->
+        <div class="footer-col">
+          <h3 class="footer-col__title">Operating Hours</h3>
+          <ul class="footer-links">
+            <li>
+              <span class="footer-link" style="cursor:default;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span><strong style="color:var(--clr-white)">Mon – Fri</strong><br/><small>7:00 AM – 6:00 PM</small></span>
+              </span>
+            </li>
+            <li>
+              <span class="footer-link" style="cursor:default;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span><strong style="color:var(--clr-white)">Saturday</strong><br/><small>7:00 AM – 4:00 PM</small></span>
+              </span>
+            </li>
+            <li>
+              <span class="footer-link" style="cursor:default;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span style="color:var(--clr-steel-light)"><strong style="color:var(--clr-steel-light)">Sunday</strong><br/><small>Closed</small></span>
+              </span>
+            </li>
+          </ul>
+          <div style="margin-top:1rem;padding:0.75rem;background:rgba(45,158,95,0.1);border:1px solid rgba(45,158,95,0.25);border-radius:4px;display:flex;align-items:center;gap:8px;">
+            <span style="width:8px;height:8px;border-radius:50%;background:var(--clr-success);flex-shrink:0;animation:pulse 2s infinite;"></span>
+            <span style="font-family:var(--font-sub);font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--clr-success);">Open Today — Now Serving</span>
+          </div>
+        </div>
+
+        <!-- Contact Details -->
+        <div class="footer-col">
+          <h3 class="footer-col__title">Contact &amp; Location</h3>
+          <div class="footer-contact">
+            <div class="footer-contact-item">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div class="contact-detail">
+                <span class="contact-label">Address</span>
+                <span class="contact-value">23 New Timber Market Road,<br/>Timber Market by Mt Zion Light House,<br/>Opp. Ibom Mantel, Uyo 507400,<br/>Akwa Ibom State.</span>
+              </div>
+            </div>
+            <div class="footer-contact-item">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.62 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div class="contact-detail">
+                <span class="contact-label">Phone / WhatsApp</span>
+                <div class="contact-value"><a href="tel:07037367338">0703 736 7338</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Map -->
+      <div class="footer-map">
+        <p class="footer-map__title">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:inline;vertical-align:middle;margin-right:5px;" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Find Us on the Map
+        </p>
+        <div class="map-wrapper">
+          <!-- Google Maps embed centered on Timber Market, Uyo, Akwa Ibom -->
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3970.0!2d7.9306!3d5.0540!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x10570e3e4f4a1a1b%3A0x1234567890abcdef!2sTimber%20Market%2C%20Uyo%2C%20Akwa%20Ibom!5e0!3m2!1sen!2sng!4v1680000000000"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="King Ebyco Global Ventures — Timber Market, Uyo, Akwa Ibom"
+            aria-label="Google Maps showing Timber Market area in Uyo, Akwa Ibom State"
+          ></iframe>
+          <div class="map-overlay-badge" aria-hidden="true">
+            King Ebyco — Timber Market, Uyo
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /.container -->
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p class="footer-bottom__text">
+          &copy; <span id="footerYear"></span> <span>King Ebyco Global Ventures</span>. All rights reserved. Uyo, Akwa Ibom State, Nigeria.
+        </p>
+        <nav class="footer-bottom__links" aria-label="Footer legal links">
+          <a href="#" class="footer-bottom__link">Privacy Policy</a>
+          <a href="#" class="footer-bottom__link">Terms of Trade</a>
+          <a href="#" class="footer-bottom__link">Sitemap</a>
+        </nav>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- ════════════════════════════════════════════════════
+       FLOATING ELEMENTS
+  ════════════════════════════════════════════════════ -->
+  <!-- WhatsApp Float Button -->
+  <a
+    href="https://wa.me/2347037367338?text=Hello%20King%20Ebyco%2C%20I%20would%20like%20to%20enquire%20about%20your%20products."
+    class="wa-float"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with us on WhatsApp"
+  >
+    <div class="wa-float-pulse" aria-hidden="true"></div>
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+  </a>
+
+  <!-- Scroll to Top -->
+  <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toastMsg" role="status" aria-live="polite" aria-atomic="true">
+    <svg class="toast__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+    <span class="toast__msg" id="toastText">Item added to quote list.</span>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════
+       JAVASCRIPT
+  ════════════════════════════════════════════════════ -->
+  <script>
+    'use strict';
+
+    /* ─────────────────────────────────────────────────
+       UTILITY HELPERS
+    ───────────────────────────────────────────────── */
+
+    /**
+     * Select a single DOM element
+     * @param {string} sel - CSS selector
+     * @param {Element} ctx - Context node (default: document)
+     * @returns {Element|null}
+     */
+    const $ = (sel, ctx = document) => ctx.querySelector(sel);
+
+    /**
+     * Select multiple DOM elements
+     * @param {string} sel - CSS selector
+     * @param {Element} ctx - Context node (default: document)
+     * @returns {NodeList}
+     */
+    const $$ = (sel, ctx = document) => ctx.querySelectorAll(sel);
+
+    /**
+     * Add event listener
+     * @param {Element} el
+     * @param {string} event
+     * @param {Function} handler
+     */
+    const on = (el, event, handler) => el && el.addEventListener(event, handler);
+
+    /* ─────────────────────────────────────────────────
+       FOOTER YEAR
+    ───────────────────────────────────────────────── */
+    const yearEl = $('#footerYear');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    /* ─────────────────────────────────────────────────
+       STICKY HEADER — shrinks on scroll
+    ───────────────────────────────────────────────── */
+    const siteHeader = $('#siteHeader');
+
+    const handleHeaderScroll = () => {
+      if (window.scrollY > 80) {
+        siteHeader.classList.add('is-shrunk');
+      } else {
+        siteHeader.classList.remove('is-shrunk');
+      }
+    };
+
+    window.addEventListener('scroll', handleHeaderScroll, { passive: true });
+
+    /* ─────────────────────────────────────────────────
+       MOBILE NAV DRAWER
+    ───────────────────────────────────────────────── */
+    const hamburger  = $('#hamburger');
+    const mobileNav  = $('#mobileNav');
+    const navOverlay = $('#navOverlay');
+    const navClose   = $('#navClose');
+
+    /** Opens the mobile navigation drawer */
+    const openMobileNav = () => {
+      mobileNav.classList.add('is-open');
+      navOverlay.classList.add('is-open');
+      hamburger.classList.add('is-open');
+      hamburger.setAttribute('aria-expanded', 'true');
+      mobileNav.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden'; // Prevent background scroll
+    };
+
+    /** Closes the mobile navigation drawer */
+    const closeMobileNav = () => {
+      mobileNav.classList.remove('is-open');
+      navOverlay.classList.remove('is-open');
+      hamburger.classList.remove('is-open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      mobileNav.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    };
+
+    on(hamburger, 'click', openMobileNav);
+    on(navClose, 'click', closeMobileNav);
+    on(navOverlay, 'click', closeMobileNav);
+
+    // Close nav on link click (smooth anchor scroll)
+    $$('[data-nav-close]').forEach(link => {
+      on(link, 'click', closeMobileNav);
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileNav.classList.contains('is-open')) {
+        closeMobileNav();
+      }
+    });
+
+    /* ─────────────────────────────────────────────────
+       SCROLL TO TOP BUTTON
+    ───────────────────────────────────────────────── */
+    const scrollTopBtn = $('#scrollTop');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 500) {
+        scrollTopBtn.classList.add('is-visible');
+      } else {
+        scrollTopBtn.classList.remove('is-visible');
+      }
+    }, { passive: true });
+
+    on(scrollTopBtn, 'click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ─────────────────────────────────────────────────
+       TOAST NOTIFICATION SYSTEM
+    ───────────────────────────────────────────────── */
+    const toastEl   = $('#toastMsg');
+    const toastText = $('#toastText');
+    let toastTimer  = null;
+
+    /**
+     * Shows a toast notification
+     * @param {string} message - Message text
+     * @param {number} duration - Display duration in ms (default: 3200)
+     */
+    const showToast = (message, duration = 3200) => {
+      if (!toastEl) return;
+      if (toastTimer) clearTimeout(toastTimer);
+      toastText.textContent = message;
+      toastEl.classList.add('is-visible');
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('is-visible');
+      }, duration);
+    };
+
+    /* ─────────────────────────────────────────────────
+       BULK QUOTE BUILDER
+    ───────────────────────────────────────────────── */
+
+    /** @type {Array<{id: number, category: string, qty: string, unit: string, spec: string}>} */
+    let quoteItems = [];
+    let quoteIdCounter = 0;
+
+    // DOM references
+    const qCategory    = $('#qCategory');
+    const qQty         = $('#qQty');
+    const qUnit        = $('#qUnit');
+    const qSpec        = $('#qSpec');
+    const qName        = $('#qName');
+    const addBtn       = $('#addToQuoteBtn');
+    const quoteBody    = $('#quoteListBody');
+    const quoteEmpty   = $('#quoteEmpty');
+    const quoteCounter = $('#quoteCounter');
+    const submitBtn    = $('#submitQuoteBtn');
+    const clearBtn     = $('#clearQuoteBtn');
+
+    /**
+     * Renders the current quote items list into the DOM
+     */
+    const renderQuoteList = () => {
+      // Remove all existing item elements (keep the empty state div)
+      $$('.quote-item', quoteBody).forEach(el => el.remove());
+
+      const count = quoteItems.length;
+
+      // Update counter badge
+      quoteCounter.textContent = count;
+      quoteCounter.style.background = count > 0 ? 'var(--clr-orange)' : 'var(--clr-steel)';
+
+      if (count === 0) {
+        // Show empty state
+        quoteEmpty.style.display = 'flex';
+        submitBtn.disabled = true;
+        clearBtn.style.display = 'none';
+      } else {
+        // Hide empty state
+        quoteEmpty.style.display = 'none';
+        submitBtn.disabled = false;
+        clearBtn.style.display = 'flex';
+
+        // Build each item element
+        quoteItems.forEach((item, index) => {
+          const el = document.createElement('div');
+          el.className = 'quote-item';
+          el.setAttribute('role', 'listitem');
+          el.setAttribute('data-item-id', item.id);
+          el.innerHTML = `
+            <div class="quote-item__num" aria-hidden="true">${index + 1}</div>
+            <div class="quote-item__info">
+              <div class="quote-item__cat">${escapeHtml(item.category)}</div>
+              <div class="quote-item__details">
+                ${escapeHtml(item.qty)} ${escapeHtml(item.unit)}
+                ${item.spec ? ` &mdash; <em>${escapeHtml(item.spec)}</em>` : ''}
+              </div>
+            </div>
+            <button class="quote-item__remove" aria-label="Remove ${escapeHtml(item.category)} from quote" data-remove-id="${item.id}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          `;
+          quoteBody.appendChild(el);
+        });
+
+        // Attach remove button listeners
+        $$('.quote-item__remove', quoteBody).forEach(btn => {
+          on(btn, 'click', (e) => {
+            const id = parseInt(e.currentTarget.getAttribute('data-remove-id'), 10);
+            removeQuoteItem(id);
+          });
+        });
+      }
+    };
+
+    /**
+     * Removes an item from the quote by its id
+     * @param {number} id
+     */
+    const removeQuoteItem = (id) => {
+      quoteItems = quoteItems.filter(item => item.id !== id);
+      renderQuoteList();
+      showToast('Item removed from your quote list.');
+    };
+
+    /**
+     * Handles the "Add to Quote" button click
+     * Validates inputs and adds a new item to the list
+     */
+    on(addBtn, 'click', () => {
+      const category = qCategory.value.trim();
+      const qty      = qQty.value.trim();
+      const unit     = qUnit.value.trim();
+      const spec     = qSpec.value.trim();
+
+      // ── Validation ──
+      if (!category) {
+        showToast('⚠ Please select a product category first.');
+        qCategory.focus();
+        // Flash border
+        qCategory.style.borderColor = 'var(--clr-orange)';
+        setTimeout(() => qCategory.style.borderColor = '', 2000);
+        return;
+      }
+      if (!qty || isNaN(qty) || Number(qty) < 1) {
+        showToast('⚠ Please enter a valid quantity (minimum 1).');
+        qQty.focus();
+        qQty.style.borderColor = 'var(--clr-orange)';
+        setTimeout(() => qQty.style.borderColor = '', 2000);
+        return;
+      }
+
+      // ── Add Item ──
+      quoteIdCounter++;
+      quoteItems.push({
+        id:       quoteIdCounter,
+        category: category,
+        qty:      qty,
+        unit:     unit,
+        spec:     spec
+      });
+
+      // Re-render list
+      renderQuoteList();
+
+      // Reset form fields (keep name and category for convenience)
+      qQty.value  = '';
+      qSpec.value = '';
+      qQty.focus();
+
+      showToast(`✓ "${category}" added to your quote list.`);
+    });
+
+    /**
+     * Handles the "Clear All Items" button click
+     */
+    on(clearBtn, 'click', () => {
+      quoteItems = [];
+      renderQuoteList();
+      showToast('Quote list cleared.');
+    });
+
+    /**
+     * Builds and opens a WhatsApp URL with the formatted quote message
+     */
+    on(submitBtn, 'click', () => {
+      if (quoteItems.length === 0) return;
+
+      const customerName = qName.value.trim() || 'A Contractor';
+      const phone        = '2347037367338'; // International format
+
+      // Build the message body
+      let message = `*BULK QUOTE REQUEST — KING EBYCO GLOBAL VENTURES*\n\n`;
+      message    += `Hello, my name is *${customerName}*. I would like to request a quote for the following items:\n\n`;
+
+      quoteItems.forEach((item, index) => {
+        message += `${index + 1}. *${item.category}*\n`;
+        message += `   Qty: ${item.qty} ${item.unit}`;
+        if (item.spec) message += `\n   Spec: ${item.spec}`;
+        message += `\n\n`;
+      });
+
+      message += `Please provide pricing and availability at your earliest convenience.\n\n`;
+      message += `📍 King Ebyco Global Ventures\n23 New Timber Market Road, Uyo, Akwa Ibom\n📞 0703 736 7338`;
+
+      // Encode and build the URL
+      const encodedMsg = encodeURIComponent(message);
+      const waUrl      = `https://wa.me/${phone}?text=${encodedMsg}`;
+
+      // Open in new tab
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+      showToast('✓ Opening WhatsApp with your quote request…', 4000);
+    });
+
+    // Allow "Enter" in qty field to trigger add
+    on(qQty, 'keydown', (e) => {
+      if (e.key === 'Enter') addBtn.click();
+    });
+
+    // Initial render
+    renderQuoteList();
+
+    /* ─────────────────────────────────────────────────
+       HTML ESCAPE (XSS prevention for user input)
+    ───────────────────────────────────────────────── */
+    /**
+     * Escapes HTML special characters in a string
+     * @param {string} str
+     * @returns {string}
+     */
+    function escapeHtml(str) {
+      const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+      return String(str).replace(/[&<>"']/g, (m) => map[m]);
+    }
+
+    /* ─────────────────────────────────────────────────
+       SMOOTH SCROLL FOR ANCHOR LINKS
+    ───────────────────────────────────────────────── */
+    $$('a[href^="#"]').forEach(anchor => {
+      on(anchor, 'click', (e) => {
+        const targetId = anchor.getAttribute('href');
+        if (targetId === '#') return; // Skip placeholder anchors
+        const target = $(targetId);
+        if (!target) return;
+        e.preventDefault();
+        const headerOffset = siteHeader.offsetHeight + 8;
+        const targetPos    = target.getBoundingClientRect().top + window.scrollY - headerOffset;
+        window.scrollTo({ top: targetPos, behavior: 'smooth' });
+      });
+    });
+
+    /* ─────────────────────────────────────────────────
+       INTERSECTION OBSERVER — Animate elements on scroll
+    ───────────────────────────────────────────────── */
+    const observeElements = () => {
+      const style = document.createElement('style');
+      style.textContent = `
+        .anim-ready {
+          opacity: 0;
+          transform: translateY(24px);
+          transition: opacity 0.55s cubic-bezier(0.25,0.46,0.45,0.94),
+                      transform 0.55s cubic-bezier(0.25,0.46,0.45,0.94);
+        }
+        .anim-ready.anim-in {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      `;
+      document.head.appendChild(style);
+
+      // Elements to animate
+      const selectors = [
+        '.category-card',
+        '.feature-card',
+        '.section-label',
+        '.section-title',
+        '.section-sub',
+        '.advantage-item',
+        '.quote-form-panel',
+        '.quote-list-panel'
+      ];
+
+      const elements = $$(selectors.join(', '));
+      elements.forEach((el, i) => {
+        el.classList.add('anim-ready');
+        el.style.transitionDelay = `${(i % 6) * 0.07}s`; // Staggered per row
+      });
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('anim-in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      elements.forEach(el => io.observe(el));
+    };
+
+    // Run after DOM is ready
+    if ('IntersectionObserver' in window) {
+      observeElements();
+    } else {
+      // Fallback: show all elements immediately for older browsers
+      $$('.anim-ready').forEach(el => el.classList.add('anim-in'));
+    }
+
+  </script>
+
+</body>
+</html>
